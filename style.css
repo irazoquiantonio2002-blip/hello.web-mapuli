@@ -1,0 +1,373 @@
+/* ==========================================================
+   MANPULI S.A. DE C.V. — Design System
+   ========================================================== */
+
+:root {
+  --blue-deep: #011c4d;
+  --blue-primary: #012a6b;
+  --blue-strong: #0047c2;
+  --blue-bright: #0099ff;
+  --blue-cyan: #4fc3f7;
+  --ink: #0a192f;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--ink);
+  background: #fff;
+  overflow-x: hidden;
+}
+
+body.no-scroll { overflow: hidden; height: 100vh; }
+
+.font-display { font-family: 'Montserrat', sans-serif; }
+
+/* ---------- Loader ---------- */
+.loader {
+  position: fixed; inset: 0; z-index: 9999;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(160deg, #011c4d 0%, #012a6b 45%, #0047c2 100%);
+  transition: opacity .6s cubic-bezier(.4,0,.2,1), visibility .6s cubic-bezier(.4,0,.2,1);
+}
+.loader.loader-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.loader-inner { position: relative; width: 96px; height: 96px; display: flex; align-items: center; justify-content: center; }
+.loader-logo {
+  width: 52px; height: 52px; border-radius: 50%; object-fit: contain;
+  background: rgba(255,255,255,0.08);
+  animation: loaderPulse 1.4s ease-in-out infinite;
+}
+.loader-ring {
+  position: absolute; inset: 0;
+  border: 3px solid rgba(255,255,255,0.12);
+  border-top-color: #4fc3f7;
+  border-radius: 50%;
+  animation: loaderSpin .9s cubic-bezier(.4,0,.2,1) infinite;
+}
+@keyframes loaderSpin { to { transform: rotate(360deg); } }
+@keyframes loaderPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.08); opacity: .85; }
+}
+
+/* ---------- Navbar ---------- */
+#navbar { background: transparent; }
+#navbar.scrolled {
+  background: rgba(1, 28, 77, 0.85);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 8px 30px rgba(0, 20, 60, 0.25);
+}
+.nav-link { position: relative; transition: color .25s; }
+.nav-link::after {
+  content: '';
+  position: absolute; left: 0; bottom: -6px;
+  width: 0; height: 2px; background: #4fc3f7;
+  transition: width .25s;
+}
+.nav-link:hover::after { width: 100%; }
+
+/* ---------- Hero ---------- */
+.hero {
+  background: linear-gradient(160deg, #011c4d 0%, #012a6b 35%, #0047c2 70%, #0099ff 130%);
+  perspective: 1200px;
+}
+.hero-bg {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(79,195,247,0.25), transparent 45%),
+    radial-gradient(circle at 85% 75%, rgba(0,153,255,0.3), transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(255,255,255,0.06), transparent 60%);
+  background-size: 180% 180%, 180% 180%, 220% 220%;
+  animation: heroGradientMove 16s ease-in-out infinite alternate;
+}
+@keyframes heroGradientMove {
+  0%   { background-position: 0% 0%, 100% 100%, 50% 50%; }
+  50%  { background-position: 30% 20%, 70% 80%, 40% 60%; }
+  100% { background-position: 10% 40%, 90% 60%, 60% 40%; }
+}
+
+/* ---------- Water background (hero) ---------- */
+.hero-water { z-index: 0; overflow: hidden; }
+.water-wave {
+  position: absolute; bottom: 0; left: 0; width: 100%; height: 55%;
+}
+.water-wave path { transition: d .3s; }
+.water-wave-1 path { fill: rgba(79,195,247,0.28); }
+.water-wave-2 path { fill: rgba(0,153,255,0.22); }
+.water-wave-3 path { fill: rgba(1,42,107,0.35); }
+.water-wave-1 { animation: waveDrift 9s ease-in-out infinite; }
+.water-wave-2 { animation: waveDrift 12s ease-in-out infinite reverse; }
+.water-wave-3 { animation: waveDrift 15s ease-in-out infinite; }
+@keyframes waveDrift {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  50% { transform: translateX(-3%) translateY(-8px); }
+}
+.water-caustics {
+  position: absolute; inset: 0;
+  background:
+    repeating-radial-gradient(circle at 20% 30%, rgba(255,255,255,0.05) 0, transparent 3%),
+    repeating-radial-gradient(circle at 70% 60%, rgba(255,255,255,0.06) 0, transparent 4%),
+    repeating-radial-gradient(circle at 45% 80%, rgba(255,255,255,0.04) 0, transparent 3%);
+  mix-blend-mode: overlay;
+  animation: causticsShift 10s ease-in-out infinite alternate;
+}
+@keyframes causticsShift {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(2%, -2%) scale(1.05); }
+}
+/* Capa oscura suave a la izquierda para máxima legibilidad del texto sobre el agua */
+.hero::before {
+  content: '';
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(105deg, rgba(1,20,55,0.75) 0%, rgba(1,20,55,0.35) 45%, rgba(1,20,55,0.05) 70%);
+  pointer-events: none;
+}
+
+/* ---------- Particles ---------- */
+.particles { z-index: 2; }
+.particle {
+  position: absolute;
+  width: var(--size); height: var(--size);
+  background: rgba(255,255,255,0.5);
+  border-radius: 50%;
+  filter: blur(.5px);
+  animation: particleFloat var(--dur) ease-in-out infinite;
+  animation-delay: var(--delay);
+  opacity: var(--op);
+}
+@keyframes particleFloat {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-30px) translateX(10px); }
+}
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+}
+
+.glow {
+  position: absolute; border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: 2;
+  animation: glowPulse 5s ease-in-out infinite alternate;
+}
+.glow-1 { width: 420px; height: 420px; background: rgba(79,195,247,0.35); top: -100px; left: -100px; }
+.glow-2 { width: 500px; height: 500px; background: rgba(0,71,194,0.4); bottom: -150px; right: -100px; animation-delay: -2s; }
+.glow-3 { width: 300px; height: 300px; background: rgba(255,255,255,0.15); top: 40%; left: 55%; animation-delay: -3.5s; }
+
+@keyframes glowPulse {
+  0% { transform: scale(1); opacity: .8; }
+  100% { transform: scale(1.15); opacity: 1; }
+}
+
+.shard {
+  position: absolute;
+  z-index: 2;
+  background: linear-gradient(135deg, rgba(255,255,255,0.25), rgba(255,255,255,0));
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 20px;
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+}
+.shard-1 { width: 90px; height: 90px; top: 18%; left: 8%; transform: rotate(20deg); animation: shardFloatA 6.5s ease-in-out infinite; }
+.shard-2 { width: 60px; height: 60px; top: 70%; left: 20%; transform: rotate(-15deg); animation: shardFloatB 5.5s ease-in-out infinite; }
+.shard-3 { width: 110px; height: 110px; top: 12%; right: 8%; transform: rotate(-25deg); animation: shardFloatA 7.5s ease-in-out infinite; }
+.shard-4 { width: 50px; height: 50px; bottom: 15%; right: 30%; transform: rotate(10deg); animation: shardFloatB 5s ease-in-out infinite; }
+
+@keyframes shardFloatA {
+  0%, 100% { transform: translateY(0) rotate(20deg); }
+  50% { transform: translateY(-22px) rotate(28deg); }
+}
+@keyframes shardFloatB {
+  0%, 100% { transform: translateY(0) rotate(-15deg); }
+  50% { transform: translateY(18px) rotate(-21deg); }
+}
+
+.text-shine {
+  background: linear-gradient(90deg, #4fc3f7, #ffffff, #4fc3f7);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 5s linear infinite;
+}
+@keyframes shine { to { background-position: 200% center; } }
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: .6rem;
+  background: #fff; color: var(--blue-primary);
+  font-weight: 800; font-size: .95rem;
+  padding: 1rem 2rem; border-radius: 999px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+  transition: transform .3s, box-shadow .3s;
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 20px 45px rgba(79,195,247,0.4); }
+
+.btn-secondary {
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1.5px solid rgba(255,255,255,0.4);
+  color: #fff; font-weight: 700; font-size: .95rem;
+  padding: 1rem 2rem; border-radius: 999px;
+  backdrop-filter: blur(6px);
+  transition: background .3s, border-color .3s;
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.12); border-color: #fff; }
+
+.hero-image-wrap {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 40px 80px rgba(0,10,40,0.5);
+  border: 1px solid rgba(255,255,255,0.15);
+}
+.hero-image { width: 100%; height: 560px; object-fit: cover; display: block; }
+
+.float-card {
+  position: absolute;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 14px 18px;
+  box-shadow: 0 20px 45px rgba(0,20,60,0.25);
+}
+.float-card-1 { top: 8%; left: -10%; animation: floatCardA 4.2s ease-in-out infinite; animation-delay: 1.6s; }
+.float-card-2 { bottom: 8%; right: -8%; animation: floatCardB 4.6s ease-in-out infinite; animation-delay: 1.6s; }
+
+@keyframes floatCardA {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes floatCardB {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+
+.icon-circle {
+  width: 38px; height: 38px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #0099ff, #4fc3f7);
+  color: #fff; flex-shrink: 0;
+}
+.icon-circle-blue {
+  width: 46px; height: 46px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #012a6b, #0099ff);
+  color: #fff; flex-shrink: 0;
+}
+
+.scroll-cue {
+  position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+  width: 26px; height: 42px; border: 2px solid rgba(255,255,255,0.5);
+  border-radius: 999px; z-index: 10;
+}
+.scroll-cue span {
+  display: block; width: 4px; height: 8px; background: #fff; border-radius: 999px;
+  margin: 7px auto 0; animation: scrollDown 1.8s infinite;
+}
+@keyframes scrollDown {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(14px); opacity: 0; }
+}
+
+/* ---------- Section shared ---------- */
+.eyebrow {
+  display: inline-block; font-size: .78rem; font-weight: 800;
+  letter-spacing: .12em; text-transform: uppercase;
+  color: var(--blue-bright); margin-bottom: .75rem;
+}
+.section-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900; font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  color: var(--blue-deep); line-height: 1.2; margin-bottom: .9rem;
+}
+.section-sub { color: #64748b; font-size: 1.05rem; line-height: 1.6; }
+
+/* ---------- Service cards ---------- */
+.service-card {
+  border-radius: 22px; overflow: hidden; background: #fff;
+  box-shadow: 0 10px 30px rgba(1,42,107,0.08);
+  transition: transform .35s, box-shadow .35s;
+}
+.service-card:hover { transform: translateY(-8px); box-shadow: 0 25px 50px rgba(1,42,107,0.18); }
+.service-img { width: 100%; height: 210px; object-fit: cover; }
+.service-body { padding: 1.5rem; }
+.service-body h3 { font-family: 'Montserrat', sans-serif; font-weight: 800; color: var(--blue-deep); font-size: 1.15rem; margin-bottom: .4rem; }
+.service-body p { color: #64748b; font-size: .92rem; line-height: 1.55; }
+
+/* ---------- Benefit cards ---------- */
+.benefit-card {
+  background: #fff; border-radius: 20px; padding: 2rem 1.5rem;
+  box-shadow: 0 10px 25px rgba(1,42,107,0.06);
+  transition: transform .3s, box-shadow .3s;
+}
+.benefit-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(1,42,107,0.15); }
+.benefit-icon {
+  width: 56px; height: 56px; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #012a6b, #0099ff);
+  color: #fff; margin-bottom: 1.1rem;
+}
+.benefit-card h3 { font-family: 'Montserrat', sans-serif; font-weight: 800; color: var(--blue-deep); font-size: 1.05rem; margin-bottom: .4rem; }
+.benefit-card p { color: #64748b; font-size: .9rem; line-height: 1.5; }
+
+/* ---------- Steps ---------- */
+.step-card { position: relative; padding: 1.8rem 1.5rem; border-radius: 20px; background: #f4f8ff; }
+.step-num {
+  font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 2.2rem;
+  color: transparent; -webkit-text-stroke: 1.5px #0099ff; margin-bottom: .6rem;
+}
+.step-card h3 { font-family: 'Montserrat', sans-serif; font-weight: 800; color: var(--blue-deep); font-size: 1.1rem; margin-bottom: .4rem; }
+.step-card p { color: #64748b; font-size: .9rem; line-height: 1.5; }
+
+/* ---------- Contact ---------- */
+.form-label { display: block; font-size: .8rem; font-weight: 700; color: var(--blue-deep); margin-bottom: .35rem; }
+.form-input {
+  width: 100%; border: 1.5px solid #e2e8f0; border-radius: 12px;
+  padding: .8rem 1rem; font-size: .95rem; transition: border-color .2s, box-shadow .2s;
+}
+.form-input:focus { outline: none; border-color: #0099ff; box-shadow: 0 0 0 4px rgba(0,153,255,0.12); }
+.contact-info-card {
+  display: flex; align-items: center; gap: 1rem;
+  background: #fff; border-radius: 18px; padding: 1.2rem 1.4rem;
+  box-shadow: 0 10px 25px rgba(1,42,107,0.06);
+}
+
+/* ---------- WhatsApp float ---------- */
+.whatsapp-float {
+  position: fixed; bottom: 24px; left: 24px; z-index: 50;
+  width: 60px; height: 60px; border-radius: 50%;
+  background: #25D366;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 10px 30px rgba(37,211,102,0.5);
+  transition: transform .25s;
+}
+.whatsapp-float:hover { transform: scale(1.1); }
+.whatsapp-pulse {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: #25D366; opacity: .7;
+  animation: pulseRing 2s infinite;
+}
+@keyframes pulseRing {
+  0% { transform: scale(1); opacity: .6; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+
+/* ---------- Reveal on scroll (Anime.js anima opacity/translateY inline) ---------- */
+[data-reveal] { opacity: 0; }
+
+/* ---------- Hero entrance sequence (estado inicial; Anime.js anima a su estado final) ---------- */
+[hero-el] { opacity: 0; }
+#heroVisual .hero-image-wrap { opacity: 0; }
+.float-card { opacity: 0; }
+[hero-el="metrics"] > div { opacity: 0; }
+
+.hero-image-wrap { will-change: transform; transition: transform .35s cubic-bezier(.16,1,.3,1); transform-style: preserve-3d; }
+
+@media (max-width: 1024px) {
+  .float-card { display: none; }
+}
